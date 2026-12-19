@@ -247,10 +247,12 @@ export default function Channel27() {
               </p>
               <div className="grid sm:grid-cols-2 gap-x-6 gap-y-10">
                 {OPPORTUNITY.map((o) => (
-                  <div key={o.title} className="c27-outline relative px-5 pt-8 pb-5">
-                    <h3 className="c27-display c27-glow text-xl md:text-2xl absolute -top-4 left-4">{o.title}</h3>
+                  <fieldset key={o.title} className="c27-outline min-w-0 px-5 pt-3 pb-5">
+                    <legend className="px-2 -ml-2">
+                      <h3 className="c27-display c27-glow text-xl md:text-2xl">{o.title}</h3>
+                    </legend>
                     <p className="text-white/90 leading-relaxed [&_strong]:font-bold [&_strong]:text-white">{o.body}</p>
-                  </div>
+                  </fieldset>
                 ))}
               </div>
             </motion.div>
@@ -299,11 +301,11 @@ export default function Channel27() {
             </p>
             <h2 className="c27-display c27-glow text-3xl md:text-5xl">Your brand belongs here.</h2>
           </motion.div>
-          <motion.p {...fadeUp} className="flex flex-wrap items-center gap-x-4 text-lg md:ml-40 mb-16">
-            The clock is <em>ticking.</em>
+          <motion.p {...fadeUp} className="sm:flex flex-wrap items-center gap-x-4 text-lg md:ml-40 mb-16">
+            The clock is <em>ticking.</em>{" "}
             <span className="hidden sm:block w-24 md:w-56 h-px bg-white/80" />
             The future is <em>calling.</em>
-            <span className="w-full sm:w-auto font-bold">Partner slots are filling fast.</span>
+            <span className="block sm:w-full font-bold">Partner slots are filling fast.</span>
           </motion.p>
 
           <div className="grid lg:grid-cols-[1fr_1.3fr] gap-14 items-center">
@@ -337,7 +339,7 @@ export default function Channel27() {
                 </div>
               </div>
             </motion.div>
-            <div className="relative h-[22rem] sm:h-[26rem]" aria-label="Party moments">
+            <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[26rem]" aria-label="Party moments">
               {[
                 { src: "pol1.webp", cls: "left-0 top-6 -rotate-6 w-[46%]" },
                 { src: "pol2.webp", cls: "left-[30%] top-0 rotate-3 w-[44%] z-10" },
@@ -397,7 +399,7 @@ export default function Channel27() {
           <motion.div {...fadeUp} className="flex items-start justify-between gap-6 mb-14">
             <div>
               <h2 className="c27-display c27-glow text-3xl md:text-5xl mb-5">More ways to partner</h2>
-              <p className="text-lg md:text-xl text-[#0c0e1d]">
+              <p className="text-lg md:text-xl md:text-[#0c0e1d]">
                 There&rsquo;s a <em>Frequency</em> for every brand.
                 <br />
                 Find your place in the <em>Channel 27</em> universe.
@@ -427,7 +429,7 @@ export default function Channel27() {
       <section className="c27-mesh-cyan c27-stars relative py-24 md:py-32">
         <div className={`${wrap} grid lg:grid-cols-2 gap-14 items-center`} style={max}>
           <motion.div {...fadeUp}>
-            <p className="c27-display c27-glow text-5xl sm:text-6xl md:text-7xl tabular-nums">31/12/2026</p>
+            <p className="c27-display c27-glow text-4xl sm:text-6xl md:text-7xl tabular-nums">31/12/2026</p>
             <p className="italic text-2xl md:text-3xl border-t border-white/60 mt-4 pt-3 max-w-md">The big night</p>
             <Prop src="ball.webp" alt="Magic 8-ball reading: it's your lucky day" className="w-56 md:w-72 mt-10" />
           </motion.div>
@@ -445,11 +447,7 @@ export default function Channel27() {
                 </div>
               ))}
             </dl>
-            <p className="mt-12 text-xl md:text-2xl">
-              at
-              <br />
-              <em className="text-3xl md:text-4xl leading-tight">Radisson Hotel, Mumbai Andheri MIDC</em>
-            </p>
+            <img src={img("radisson.webp")} alt="At Radisson Hotel, Mumbai Andheri MIDC" width={565} height={229} loading="lazy" className="w-56 md:w-72 mt-12" />
           </motion.div>
         </div>
       </section>
@@ -544,11 +542,11 @@ export default function Channel27() {
           </motion.div>
           <div className="grid md:grid-cols-2 gap-10 md:gap-6">
             {ORBITS.map((o) => (
-              <motion.div key={o.name} {...fadeUp} className="flex items-center gap-4 md:gap-6">
+              <motion.div key={o.name} {...fadeUp} className="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
                 <Prop src={o.prop} alt={o.alt} className="w-28 md:w-44 shrink-0" slow />
-                <div>
+                <div className="min-w-0">
                   <p className="italic text-lg md:text-xl">{o.no}</p>
-                  <h3 className="c27-display text-3xl md:text-4xl leading-none mb-3">{o.name}</h3>
+                  <h3 className="c27-display text-2xl sm:text-3xl md:text-4xl leading-none mb-3">{o.name}</h3>
                   <p className="font-extrabold italic text-lg leading-snug">{o.where}</p>
                   <p className="font-extrabold italic text-lg leading-snug text-white/90">{o.meta}</p>
                 </div>
@@ -579,11 +577,11 @@ export default function Channel27() {
             <h2 className="c27-display c27-glow text-3xl md:text-5xl">Signal check</h2>
             <p className="text-white/70 mt-4 italic">Everything you need to tune in.</p>
           </motion.div>
-          <dl className="divide-y divide-white/15">
+          <dl className="min-w-0 divide-y divide-white/15">
             {seo.channel27Faq.map((f, i) => (
               <motion.div key={f.q} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.04 }} className="py-7 first:pt-0">
                 <dt className="text-lg md:text-xl font-bold mb-2">{f.q}</dt>
-                <dd className="text-white/75 leading-relaxed max-w-2xl">{f.a}</dd>
+                <dd className="text-white/75 leading-relaxed max-w-2xl [overflow-wrap:anywhere]">{f.a}</dd>
               </motion.div>
             ))}
           </dl>
