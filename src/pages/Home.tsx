@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { asset } from "@/lib/asset";
+import { trackChannel27 } from "@/lib/analytics";
 import {
   ArrowRight,
   CheckCircle,
@@ -174,6 +175,7 @@ export default function Home() {
           </motion.p>
 
           <motion.div
+            className="flex flex-wrap gap-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
@@ -183,6 +185,37 @@ export default function Home() {
               className="inline-flex items-center gap-2 bg-secondary text-primary hover:bg-secondary/90 font-semibold text-sm px-8 py-3.5 transition-colors"
             >
               Request Proposal <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/channel-27"
+              onClick={() => trackChannel27("hero_button")}
+              className="inline-flex items-center gap-2 border border-secondary text-secondary hover:bg-secondary hover:text-primary font-semibold text-sm px-8 py-3.5 transition-colors"
+            >
+              Upcoming: Channel 27 <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+
+          {/* Upcoming event card - right side, desktop only */}
+          <motion.div
+            className="hidden xl:block absolute right-12 top-1/2 -translate-y-1/2 w-[22rem]"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 }}
+          >
+            <Link href="/channel-27" onClick={() => trackChannel27("hero_card")} className="group block bg-primary border border-white/15 hover:border-secondary transition-colors shadow-2xl">
+              <img
+                src={asset("/channel27/cover.jpg")}
+                alt="Channel 27 New Year's Eve event key visual"
+                className="w-full aspect-[16/9] object-cover"
+              />
+              <div className="p-6">
+                <p className="text-secondary text-[10px] uppercase tracking-widest mb-2">Upcoming event</p>
+                <p className="font-serif font-bold text-white text-2xl mb-1">Channel 27</p>
+                <p className="text-white/60 text-sm mb-5">New Year&rsquo;s Eve · 31 Dec 2026 · Radisson Hotel, Mumbai</p>
+                <span className="inline-flex items-center gap-2 text-secondary font-semibold text-sm group-hover:gap-3 transition-all">
+                  Explore &amp; Partner <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
             </Link>
           </motion.div>
 
@@ -514,10 +547,10 @@ export default function Home() {
                   <span className="text-white/50 text-xs">HR &amp; Careers</span>
                 </div>
                 <a
-                  href="mailto:hr@rvevents.org"
+                  href="mailto:marketing@rvevents.org"
                   className="text-secondary hover:text-secondary/80 font-medium transition-colors"
                 >
-                  hr@rvevents.org
+                  marketing@rvevents.org
                 </a>
               </div>
               <div className="mt-8">
@@ -526,7 +559,7 @@ export default function Home() {
                   We accept applications in PDF format only.
                 </p>
                 <a
-                  href="mailto:hr@rvevents.org"
+                  href="mailto:marketing@rvevents.org"
                   className="inline-flex items-center gap-2 bg-secondary text-primary hover:bg-secondary/90 font-semibold text-sm px-6 py-3 transition-colors"
                 >
                   Send Application <ArrowRight className="w-4 h-4" />

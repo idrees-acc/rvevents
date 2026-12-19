@@ -3,8 +3,27 @@ export const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
+  { href: "/channel-27", label: "Channel 27" },
   { href: "/contact", label: "Contact" },
 ];
+
+/** Channel 27 page: sponsor-first in-page nav + partner email. */
+export const C27_NAV = [
+  { href: "#creators", label: "Creators" },
+  { href: "#partner", label: "Opportunity" },
+  { href: "#partnerships", label: "Partnerships" },
+  { href: "#tickets", label: "Tickets" },
+];
+export const C27_PARTNER_MAIL =
+  "mailto:marketing@rvevents.org?subject=" + encodeURIComponent("Channel 27 NYE partnership enquiry");
+
+export const C27_TICKETS = [
+  { name: "BookMyShow", href: "https://in.bookmyshow.com/events/channel-27-at-radisson-mumbai-andheri-midc/etlq409g5c" },
+  { name: "SortMyScene", href: "https://sortmyscene.com/event/channel-27-at-radisson-hotel-mumbai-midc-dec-31-2026" },
+];
+export const C27_WHATSAPP_NUMBER = "+91 89760 54133";
+export const C27_WHATSAPP =
+  "https://wa.me/918976054133?text=" + encodeURIComponent("Hi, I have an enquiry about Channel 27 NYE.");
 
 export const STATS = [
   { value: "12+", label: "Years of Experience" },

@@ -90,19 +90,10 @@ export default function Footer() {
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-secondary" />
                 <a
-                  href="mailto:contact@rvevents.org"
+                  href="mailto:marketing@rvevents.org"
                   className="hover:text-white transition-colors"
                 >
-                  contact@rvevents.org
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-secondary" />
-                <a
-                  href="mailto:hr@rvevents.org"
-                  className="hover:text-white transition-colors"
-                >
-                  hr@rvevents.org
+                  marketing@rvevents.org
                 </a>
               </div>
             </div>

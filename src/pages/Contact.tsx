@@ -29,7 +29,7 @@ const CONTACT_INFO = [
   {
     icon: Mail,
     label: "Email",
-    value: "contact@rvevents.org",
+    value: "marketing@rvevents.org",
   },
   {
     icon: Clock,

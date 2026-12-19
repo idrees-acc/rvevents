@@ -1,0 +1,78 @@
+{
+  "site": "https://rvevents.org",
+  "routes": {
+    "/": {
+      "title": "RV Events & Entertainment | Corporate & Government Event Management in India",
+      "description": "RV Events & Entertainment Pvt. Ltd. plans and executes corporate, government and institutional events, conferences and exhibitions across India since 2014.",
+      "image": "/hero-stage.jpg"
+    },
+    "/about": {
+      "title": "About RV Events & Entertainment | Event Management Company Since 2014",
+      "description": "Founded in 2014, RV Events & Entertainment is a professionally managed event solutions company trusted by PSUs, government departments and global brands.",
+      "image": "/hero-stage.jpg"
+    },
+    "/services": {
+      "title": "Event Management Services | RV Events & Entertainment",
+      "description": "Corporate events, government programs, conferences, exhibitions, award nights and large-scale event execution by RV Events & Entertainment.",
+      "image": "/hero-stage.jpg"
+    },
+    "/projects": {
+      "title": "Our Projects | RV Events & Entertainment",
+      "description": "Selected conferences, award nights and corporate events delivered by RV Events & Entertainment for leading Indian and global organisations.",
+      "image": "/proj-large-conf.jpg"
+    },
+    "/contact": {
+      "title": "Contact RV Events & Entertainment | Request a Proposal",
+      "description": "Request a proposal for your corporate, government or institutional event. Email marketing@rvevents.org.",
+      "image": "/hero-stage.jpg"
+    },
+    "/channel-27": {
+      "title": "NYE Party Mumbai 2026: Channel 27 at Radisson Andheri",
+      "description": "Channel 27, a retro-futuristic disco New Year's Eve party: 31 Dec 2026, 8 PM–2 AM, Radisson Mumbai Andheri MIDC. 800 guests. Partner slots filling fast.",
+      "image": "/channel27/cover.jpg",
+      "imageAlt": "Channel 27 New Year's Eve 2026 key visual: chrome Channel 27 logo and a disco-ball-headed chrome android"
+    }
+  },
+  "channel27Faq": [
+    {
+      "q": "What is Channel 27?",
+      "a": "Channel 27 is a New Year's Eve 2026 party in Mumbai organised by RV Events & Entertainment. It is a retro-futuristic disco experience with chrome and violet design, live DJs and three music zones across one venue."
+    },
+    {
+      "q": "When and where is Channel 27?",
+      "a": "Channel 27 takes place on 31 December 2026 from 8 PM to 2 AM at Radisson Hotel, Mumbai Andheri MIDC."
+    },
+    {
+      "q": "How do I buy tickets for Channel 27?",
+      "a": "Tickets are sold on BookMyShow (https://in.bookmyshow.com/events/channel-27-at-radisson-mumbai-andheri-midc/etlq409g5c) and SortMyScene (https://sortmyscene.com/event/channel-27-at-radisson-hotel-mumbai-midc-dec-31-2026)."
+    },
+    {
+      "q": "How do I contact the Channel 27 organisers?",
+      "a": "Email marketing@rvevents.org or message RV Events on WhatsApp at +91 89760 54133. For sponsorship, use the subject 'Channel 27 NYE partnership enquiry'."
+    },
+    {
+      "q": "What is the theme of Channel 27?",
+      "a": "Retro-futuristic disco: chrome reflections, violet lights, mirrored installations, CD chandeliers and vintage-broadcast visuals, with a soundtrack built for tomorrow. The tagline is 'Tune into a New Frequency'."
+    },
+    {
+      "q": "How many guests will attend?",
+      "a": "Approximately 800 planned guests across five zones: The Pulse (Main Ballroom, 200 guests), The Echo (Gallery Cafe, 350 guests), The Flow (Poolside Deck, 70 guests) and two VIP areas, The Lounge (70 guests) and The Underground Signal (up to 100 influencers and sponsors)."
+    },
+    {
+      "q": "How can a brand sponsor Channel 27?",
+      "a": "Brands can take a headline partnership (Title Sponsor, Co-Sponsor or one of two Associate Partner slots) or a category partnership such as spirits, automobile, music, payments, outdoor, lifestyle and fashion, print, banking, digital and media, real estate, e-commerce and others. Email marketing@rvevents.org with the subject 'Channel 27 NYE partnership enquiry'."
+    },
+    {
+      "q": "What reach can sponsors expect?",
+      "a": "Up to 100 proposed content creators across lifestyle, food and beverage, fashion and beauty, entertainment, sports, music, travel, real estate, e-commerce and more, with projected views of 10+ million from pre-event to post-event coverage."
+    },
+    {
+      "q": "Are sponsorship and partner slots still available?",
+      "a": "Yes, but they are limited and filling fast. Headline partnerships (Title Sponsor, Co-Sponsor and two Associate Partners) and category partnerships are open while slots remain. Email marketing@rvevents.org to check what is still open."
+    },
+    {
+      "q": "Which creators and influencers are part of Channel 27?",
+      "a": "Shortlisted creators include Vaibhav Arora (2M followers), Rahul Chauhan (1.1M), Adityaa Sindhu (1M), DJ Vaibhav Sharma (621K), Rutuja Golambade (331K), Kavya Nair (228K), Aayushi Parekh (206K), Pooja Mirajkar (134K), Rivya Rai (128K), Stuti Singh (120K), Saksham Sharma (100K) and Janeessa Lakhani (83K), with up to 100 creators planned in total. The final line-up is subject to confirmation."
+    }
+  ]
+}
