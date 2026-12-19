@@ -3,8 +3,8 @@ export const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/channel-27", label: "Channel 27" },
   { href: "/contact", label: "Contact" },
+  { href: "/channel-27", label: "Channel 27" },
 ];
 
 /** Channel 27 page: sponsor-first in-page nav + partner email. */

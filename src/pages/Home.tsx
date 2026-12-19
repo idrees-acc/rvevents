@@ -132,7 +132,7 @@ export default function Home() {
         />
 
         <div
-          className="relative z-10 flex flex-col items-start justify-center mx-auto px-6 md:px-12"
+          className="relative z-10 flex flex-col items-start justify-center mx-auto px-6 md:px-12 pt-10 pb-24 md:py-0"
           style={{ maxWidth: "80rem", minHeight: "calc(100vh - 4rem)" }}
         >
           <motion.div

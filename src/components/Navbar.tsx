@@ -75,7 +75,7 @@ export default function Navbar() {
         </Link>
 
         {/* Right: Nav links + CTA (desktop) */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-6">
           {isC27 && C27_NAV.map((link) => (
             <a key={link.href} href={link.href} className="text-sm font-semibold text-white/80 hover:text-white transition-colors">
               {link.label}
@@ -112,11 +112,11 @@ export default function Navbar() {
         </div>
 
         {/* Mobile: event chip + toggle */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
         {!isC27 && <Channel27Link active={false} compact />}
         <button
           type="button"
-          className="md:hidden text-white p-2"
+          className="lg:hidden text-white p-2"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
@@ -127,7 +127,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className={`md:hidden border-t border-white/10 px-4 pb-4 ${isC27 ? "" : "bg-primary"}`}>
+        <div className={`lg:hidden border-t border-white/10 px-4 pb-4 ${isC27 ? "" : "bg-primary"}`}>
           <div className="flex flex-col gap-3 pt-3">
             {isC27 && C27_NAV.map((link) => (
               <a key={link.href} href={link.href} className="text-sm py-1 text-white/80 hover:text-white" onClick={() => setMobileOpen(false)}>
