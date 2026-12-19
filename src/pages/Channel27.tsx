@@ -26,14 +26,14 @@ const img = (name: string) => asset(`/channel27/${name}`);
 const TICKER = ["31.12.2026", "Radisson Mumbai Andheri MIDC", "8 PM – 2 AM", "800 guests", "3 music experiences", "Up to 100 creators", "Partner slots filling fast"];
 
 const CHANNELS = [
-  { no: "01", a: "The", b: "Pulse", where: "Main Ballroom", meta: "200 guests · Exclusive live DJ", photo: "pulse.jpg", desc: "The loudest frequency of the night. A chrome DJ console paired with retro-futuristic installations, CD chandeliers and an electrifying dancefloor." },
-  { no: "02", a: "The", b: "Echo", where: "Gallery Cafe", meta: "350 guests", photo: "echo.jpg", desc: "Violet ambience, mirrored installations and disco-inspired dining in a sophisticated lounge setting." },
-  { no: "03", a: "The", b: "Flow", where: "Poolside Deck", meta: "70 guests · Music till NYE", photo: "flow.jpg", desc: "Enter through a violet walkway, floating mirrored spheres and a statement disco android installation." },
+  { no: "01", a: "The", b: "Pulse", where: "Main Ballroom", meta: "200 guests · Exclusive live DJ", photo: "pulse.webp", desc: "The loudest frequency of the night. A chrome DJ console paired with retro-futuristic installations, CD chandeliers and an electrifying dancefloor." },
+  { no: "02", a: "The", b: "Echo", where: "Gallery Cafe", meta: "350 guests", photo: "echo.webp", desc: "Violet ambience, mirrored installations and disco-inspired dining in a sophisticated lounge setting." },
+  { no: "03", a: "The", b: "Flow", where: "Poolside Deck", meta: "70 guests · Music till NYE", photo: "flow.webp", desc: "Enter through a violet walkway, floating mirrored spheres and a statement disco android installation." },
 ];
 
 const ORBITS = [
-  { no: "orbit 1", name: "The Lounge", where: "Qebab · Floor R / 1st", meta: "70 guests", prop: "chair.png", alt: "Chrome armchair with purple velvet seat" },
-  { no: "orbit 2", name: "The Underground Signal", where: "Floor LG", meta: "Up to 100 influencers & sponsors experience zone", prop: "radio.png", alt: "Chrome retro radio" },
+  { no: "orbit 1", name: "The Lounge", where: "Qebab · Floor R / 1st", meta: "70 guests", prop: "chair.webp", alt: "Chrome armchair with purple velvet seat" },
+  { no: "orbit 2", name: "The Underground Signal", where: "Floor LG", meta: "Up to 100 influencers & sponsors experience zone", prop: "radio.webp", alt: "Chrome retro radio" },
 ];
 
 const OPPORTUNITY = [
@@ -68,7 +68,7 @@ const CREATORS = [
   { first: "Vaibhav", last: "Arora", role: "Instagram influencer", reach: "2M", photo: "cr-vaibhav_aroraa.jpg" },
   { first: "Rahul", last: "Chauhan", role: "Instagram influencer", reach: "1.1M", photo: "cr-i_am_rahulchauhan18.jpg" },
   { first: "Adityaa", last: "Sindhu", role: "Instagram influencer", reach: "1M", photo: "cr-adityaasindhu.jpg" },
-  { first: "DJ Vaibhav", last: "Sharma", role: "DJ & influencer", reach: "621K", photo: "cr-vaibhav.png" },
+  { first: "DJ Vaibhav", last: "Sharma", role: "DJ & influencer", reach: "621K", photo: "cr-vaibhav.webp" },
   { first: "Rutuja", last: "Golambade", role: "Instagram influencer", reach: "331K", photo: "cr-_.rutujaa.jpg" },
   { first: "Kavya", last: "Nair", role: "Instagram influencer", reach: "228K", photo: "cr-ikavyanair.jpg" },
   { first: "Aayushi", last: "Parekh", role: "Instagram influencer", reach: "206K", photo: "cr-thecliffyvibe.jpg" },
@@ -109,14 +109,15 @@ export default function Channel27() {
             >
               An intergalactic collision of disco, sound and everything tomorrow.
             </motion.p>
+            {/* Scale-only entrance: starting at opacity 0 would hold back LCP (the logo) until the spring ends. */}
             <motion.h1
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ scale: 0.92 }}
+              animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 60, damping: 14, delay: 0.1 }}
             >
               <span className="sr-only">Channel 27: New Year&rsquo;s Eve 2026 party in Mumbai</span>
               <img
-                src={img("logo.png")}
+                src={img("logo.webp")}
                 alt=""
                 width={568}
                 height={244}
@@ -165,14 +166,14 @@ export default function Channel27() {
             transition={{ type: "spring", stiffness: 50, damping: 16, delay: 0.25 }}
           >
             <img
-              src={img("android.png")}
+              src={img("android.webp")}
               alt="Chrome disco android with a mirror-ball head"
               width={309}
               height={760}
               fetchPriority="high"
               className="c27-float w-44 sm:w-56 lg:w-[19rem] drop-shadow-[0_30px_60px_rgb(10_10_40/0.7)]"
             />
-            <Prop src="star.png" alt="" className="absolute top-4 left-4 lg:left-0 w-16 md:w-24" slow />
+            <Prop src="star.webp" alt="" className="absolute top-4 left-4 lg:left-0 w-16 md:w-24" slow />
           </motion.div>
         </div>
       </section>
@@ -200,7 +201,7 @@ export default function Channel27() {
             {CREATORS.map((c, i) => (
               <motion.figure key={c.photo} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.06 }} className="text-center w-[45%] sm:w-[30%] lg:w-[calc((100%-6rem)/7)]">
                 <div className="mx-auto w-32 h-32 xl:w-36 xl:h-36 rounded-full ring-2 ring-white/90 shadow-[0_0_40px_-4px_rgb(255_255_255/0.6)] overflow-hidden bg-gradient-to-br from-[var(--c27-cyan)] via-[var(--c27-violet)] to-[var(--c27-pink)] flex items-end justify-center">
-                  <img src={img(c.photo)} alt={`${c.first} ${c.last}`} loading="lazy" className={c.photo.endsWith(".png") ? "w-[92%] object-contain" : "w-full h-full object-cover"} />
+                  <img src={img(c.photo)} alt={`${c.first} ${c.last}`} loading="lazy" className={!c.photo.endsWith(".jpg") ? "w-[92%] object-contain" : "w-full h-full object-cover"} />
                 </div>
                 <figcaption className="mt-4">
                   <p className="text-xl">
@@ -245,7 +246,7 @@ export default function Channel27() {
               </div>
             </motion.div>
             <motion.div {...fadeUp} className="flex flex-col justify-between gap-10">
-              <Prop src="computer.png" alt="Retro computer with a hand reaching out of the screen" className="w-64 md:w-80 self-end" />
+              <Prop src="computer.webp" alt="Retro computer with a hand reaching out of the screen" className="w-64 md:w-80 self-end" />
               <p className="text-3xl md:text-5xl font-light leading-[1.1] uppercase">
                 Your brand deserves <em className="font-extrabold">more</em> than a backdrop.
               </p>
@@ -298,7 +299,7 @@ export default function Channel27() {
 
           <div className="grid lg:grid-cols-[1fr_1.3fr] gap-14 items-center">
             <motion.div {...fadeUp} className="relative">
-              <Prop src="phone.png" alt="Hand holding a chrome flip phone" className="w-40 md:w-56 mb-8 c27-fade-b" />
+              <Prop src="phone.webp" alt="Hand holding a chrome flip phone" className="w-40 md:w-56 mb-8 c27-fade-b" />
               <p className="c27-display text-3xl md:text-5xl leading-[1.05]">
                 <span className="text-[#0c0e1d]">Be part of the</span>
                 <br />
@@ -329,9 +330,9 @@ export default function Channel27() {
             </motion.div>
             <div className="relative h-[22rem] sm:h-[26rem]" aria-label="Party moments">
               {[
-                { src: "pol1.jpg", cls: "left-0 top-6 -rotate-6 w-[46%]" },
-                { src: "pol2.jpg", cls: "left-[30%] top-0 rotate-3 w-[44%] z-10" },
-                { src: "pol3.jpg", cls: "right-0 top-12 rotate-[8deg] w-[36%]" },
+                { src: "pol1.webp", cls: "left-0 top-6 -rotate-6 w-[46%]" },
+                { src: "pol2.webp", cls: "left-[30%] top-0 rotate-3 w-[44%] z-10" },
+                { src: "pol3.webp", cls: "right-0 top-12 rotate-[8deg] w-[36%]" },
               ].map((p, i) => (
                 <motion.img
                   key={p.src}
@@ -363,7 +364,7 @@ export default function Channel27() {
               <p className="text-xl">
                 Your brand. Our biggest <em>broadcast of the year.</em>
               </p>
-              <Prop src="martini.png" alt="Chrome hand dropping a cherry into a martini" className="hidden lg:block w-56 mt-12" slow />
+              <Prop src="martini.webp" alt="Chrome hand dropping a cherry into a martini" className="hidden lg:block w-56 mt-12" slow />
             </motion.div>
             <div className="space-y-5">
               {HEADLINE_TIERS.map((t, i) => (
@@ -393,7 +394,7 @@ export default function Channel27() {
                 Find your place in the <em>Channel 27</em> universe.
               </p>
             </div>
-            <Prop src="hand.png" alt="Chrome hand pointing" className="hidden md:block w-64 lg:w-80" />
+            <Prop src="hand.webp" alt="Chrome hand pointing" className="hidden md:block w-64 lg:w-80" />
           </motion.div>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
             {CATEGORIES.map((c, i) => (
@@ -419,7 +420,7 @@ export default function Channel27() {
           <motion.div {...fadeUp}>
             <p className="c27-display c27-glow text-5xl sm:text-6xl md:text-7xl tabular-nums">31/12/2026</p>
             <p className="italic text-2xl md:text-3xl border-t border-white/60 mt-4 pt-3 max-w-md">The big night</p>
-            <Prop src="ball.png" alt="Magic 8-ball reading: it's your lucky day" className="w-56 md:w-72 mt-10" />
+            <Prop src="ball.webp" alt="Magic 8-ball reading: it's your lucky day" className="w-56 md:w-72 mt-10" />
           </motion.div>
           <motion.div {...fadeUp}>
             <dl className="space-y-7 text-[#0c0e1d]">
@@ -466,7 +467,7 @@ export default function Channel27() {
             </p>
           </motion.div>
           <motion.div {...fadeUp} className="relative">
-            <Prop src="tv.png" alt="Retro TV reading: where disco never died and tomorrow arrived early" className="w-60 md:w-80 mx-auto lg:ml-auto lg:mr-0 mb-10" />
+            <Prop src="tv.webp" alt="Retro TV reading: where disco never died and tomorrow arrived early" className="w-60 md:w-80 mx-auto lg:ml-auto lg:mr-0 mb-10" />
             <h2 className="c27-display c27-glow text-3xl md:text-5xl text-right">
               One night.{" "}
               <br />
@@ -488,7 +489,7 @@ export default function Channel27() {
               </p>
               <p className="text-white/75 max-w-md">Three floors, three sounds. Flip between them all night.</p>
             </div>
-            <Prop src="remote.png" alt="Hand holding a retro chrome remote control" className="hidden md:block w-40 lg:w-48 -mb-8 c27-fade-b" />
+            <Prop src="remote.webp" alt="Hand holding a retro chrome remote control" className="hidden md:block w-40 lg:w-48 -mb-8 c27-fade-b" />
           </motion.div>
 
           <div className="space-y-20 md:space-y-28">
@@ -555,8 +556,8 @@ export default function Channel27() {
       <section className="bg-[#0c0e1d] py-20 md:py-28 relative">
         <div className={wrap} style={max}>
           <div className="grid md:grid-cols-[1.1fr_1fr] gap-6 md:gap-8 items-start">
-            <motion.img {...fadeUp} src={img("setup.jpg")} alt="The setup: mirrored disco installations, CD chandeliers, poolside spheres and a chrome bar" className="w-full rounded-2xl" loading="lazy" />
-            <motion.img {...fadeUp} src={img("vibe.jpg")} alt="The vibe: guests in metallic outfits dancing under violet lights" className="w-full rounded-2xl md:mt-24" loading="lazy" />
+            <motion.img {...fadeUp} src={img("setup.webp")} alt="The setup: mirrored disco installations, CD chandeliers, poolside spheres and a chrome bar" className="w-full rounded-2xl" loading="lazy" />
+            <motion.img {...fadeUp} src={img("vibe.webp")} alt="The vibe: guests in metallic outfits dancing under violet lights" className="w-full rounded-2xl md:mt-24" loading="lazy" />
           </div>
           <p className="text-white/50 text-xs mt-5">For creative visualisation only. Actual execution may vary.</p>
         </div>

@@ -87,8 +87,9 @@ export default function Home() {
         {/* Layer 1: Background image faded */}
         <div className="absolute inset-0 z-0">
           <img
-            src={asset("/hero-stage.jpg")}
+            src={asset("/hero-stage.webp")}
             alt="Grand Corporate Event"
+            fetchPriority="high"
             className="w-full h-full object-cover object-center opacity-25"
           />
           {/* Layer 2: Directional gradient overlay */}
@@ -204,7 +205,7 @@ export default function Home() {
           >
             <Link href="/channel-27" onClick={() => trackChannel27("hero_card")} className="group block bg-primary border border-white/15 hover:border-secondary transition-colors shadow-2xl">
               <img
-                src={asset("/channel27/cover.jpg")}
+                src={asset("/channel27/cover.webp")}
                 alt="Channel 27 New Year's Eve event key visual"
                 className="w-full aspect-[16/9] object-cover"
               />
@@ -575,7 +576,7 @@ export default function Home() {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `url('${asset("/hero-stage.jpg")}')`,
+            backgroundImage: `url('${asset("/hero-stage.webp")}')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}

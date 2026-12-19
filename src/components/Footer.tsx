@@ -20,7 +20,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-3 mb-4">
               <img
-                src={asset("/logo.jpeg")}
+                src={asset("/logo.webp")}
                 alt="RV Events & Entertainment Logo"
                 className="h-12 w-auto rounded-full object-cover"
               />

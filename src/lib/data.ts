@@ -119,13 +119,13 @@ export const SERVICES_LIST = [
 ];
 
 export const PROJECTS = [
-  { id: 1, title: "HR Excellence Awards 2017", location: "Mumbai", category: "Award Functions", year: "2017", image: "/proj-hr-awards.jpg", crop: "center center" },
-  { id: 2, title: "Versace Dylan Blue — Fragrance Launch", location: "Mumbai", category: "Product Launches", year: "2018", image: "/proj-versace-venue.jpg", crop: "center center" },
-  { id: 3, title: "ACG Worldwide Leadership Conference", location: "Mumbai", category: "Conferences", year: "2019", image: "/proj-acg-conf.jpg", crop: "0% center" },
-  { id: 4, title: "CK Birla Group — Partners in Progress", location: "Mumbai", category: "Corporate Events", year: "2019", image: "/proj-ckbirla-conf.jpg", crop: "0% center" },
-  { id: 5, title: "Altisource Annual Corporate Summit", location: "Bangalore", category: "Corporate Events", year: "2018", image: "/proj-altisource.jpg", crop: "center center" },
-  { id: 6, title: "Britain Travel Shop Training Programme", location: "Mumbai", category: "Corporate Events", year: "2018", image: "/proj-britain.jpg", crop: "center center" },
-  { id: 7, title: "National Industry Summit", location: "Mumbai", category: "Conferences", year: "2020", image: "/proj-large-conf.jpg", crop: "0% center" },
+  { id: 1, title: "HR Excellence Awards 2017", location: "Mumbai", category: "Award Functions", year: "2017", image: "/proj-hr-awards.webp", crop: "center center" },
+  { id: 2, title: "Versace Dylan Blue — Fragrance Launch", location: "Mumbai", category: "Product Launches", year: "2018", image: "/proj-versace-venue.webp", crop: "center center" },
+  { id: 3, title: "ACG Worldwide Leadership Conference", location: "Mumbai", category: "Conferences", year: "2019", image: "/proj-acg-conf.webp", crop: "0% center" },
+  { id: 4, title: "CK Birla Group — Partners in Progress", location: "Mumbai", category: "Corporate Events", year: "2019", image: "/proj-ckbirla-conf.webp", crop: "0% center" },
+  { id: 5, title: "Altisource Annual Corporate Summit", location: "Bangalore", category: "Corporate Events", year: "2018", image: "/proj-altisource.webp", crop: "center center" },
+  { id: 6, title: "Britain Travel Shop Training Programme", location: "Mumbai", category: "Corporate Events", year: "2018", image: "/proj-britain.webp", crop: "center center" },
+  { id: 7, title: "National Industry Summit", location: "Mumbai", category: "Conferences", year: "2020", image: "/proj-large-conf.webp", crop: "0% center" },
 ];
 
 export const FOOTER_SERVICES = [

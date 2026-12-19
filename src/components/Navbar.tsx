@@ -60,7 +60,7 @@ export default function Navbar() {
         {/* Left: Logo */}
         <Link href="/" className="group flex items-center gap-3">
           <img
-            src={asset("/logo.jpeg")}
+            src={asset("/logo.webp")}
             alt="RV Events & Entertainment Logo"
             className="h-10 md:h-12 w-auto rounded-full object-cover"
           />
