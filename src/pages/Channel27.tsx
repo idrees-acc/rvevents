@@ -126,7 +126,7 @@ export default function Channel27() {
               />
             </motion.h1>
             <motion.p
-              className="text-2xl md:text-4xl font-light -mt-2 mb-8 md:ml-40"
+              className="text-2xl md:text-4xl font-light -mt-2 mb-5 md:ml-40"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.35 }}
@@ -134,6 +134,16 @@ export default function Channel27() {
               Tune into a <br className="hidden md:block" />
               <em className="text-3xl md:text-5xl">New Frequency</em>
             </motion.p>
+            <motion.img
+              src={img("radisson.webp")}
+              alt="At Radisson, Mumbai Andheri MIDC"
+              width={565}
+              height={229}
+              className="w-48 md:w-64 mb-8 md:ml-40"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.42 }}
+            />
             <motion.div
               className="flex flex-wrap items-center gap-4"
               initial={{ opacity: 0, y: 20 }}

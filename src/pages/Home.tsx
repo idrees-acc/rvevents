@@ -194,6 +194,13 @@ export default function Home() {
             >
               Upcoming: Channel 27 <ArrowRight className="w-4 h-4" />
             </Link>
+            <img
+              src={asset("/channel27/radisson.webp")}
+              alt="At Radisson, Mumbai Andheri MIDC"
+              width={565}
+              height={229}
+              className="h-14 w-auto self-center"
+            />
           </motion.div>
 
           {/* Upcoming event card - right side, desktop only */}
@@ -212,7 +219,14 @@ export default function Home() {
               <div className="p-6">
                 <p className="text-secondary text-[10px] uppercase tracking-widest mb-2">Upcoming event</p>
                 <p className="font-serif font-bold text-white text-2xl mb-1">Channel 27</p>
-                <p className="text-white/60 text-sm mb-5">New Year&rsquo;s Eve · 31 Dec 2026 · Radisson Hotel, Mumbai</p>
+                <p className="text-white/60 text-sm mb-4">New Year&rsquo;s Eve · 31 Dec 2026</p>
+                <img
+                  src={asset("/channel27/radisson.webp")}
+                  alt="At Radisson, Mumbai Andheri MIDC"
+                  width={565}
+                  height={229}
+                  className="w-40 mb-5"
+                />
                 <span className="inline-flex items-center gap-2 text-secondary font-semibold text-sm group-hover:gap-3 transition-all">
                   Explore &amp; Partner <ArrowRight className="w-4 h-4" />
                 </span>
