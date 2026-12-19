@@ -336,7 +336,7 @@ export default function Home() {
                     href="/services"
                     className="inline-flex items-center gap-1 text-sm text-primary/70 hover:text-primary transition-colors"
                   >
-                    Learn more <ArrowRight className="w-3 h-3" />
+                    Learn more<span className="sr-only"> about {item.title}</span> <ArrowRight className="w-3 h-3" />
                   </Link>
                 </motion.div>
               );

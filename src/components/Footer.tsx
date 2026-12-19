@@ -42,9 +42,9 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h4 className="font-serif font-semibold text-lg text-secondary mb-6">
+            <h2 className="font-serif font-semibold text-lg text-secondary mb-6">
               Quick Links
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
@@ -61,9 +61,9 @@ export default function Footer() {
 
           {/* Column 3: Services */}
           <div>
-            <h4 className="font-serif font-semibold text-lg text-secondary mb-6">
+            <h2 className="font-serif font-semibold text-lg text-secondary mb-6">
               Services
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {FOOTER_SERVICES.map((service) => (
                 <li key={service}>
@@ -75,9 +75,9 @@ export default function Footer() {
 
           {/* Column 4: Contact */}
           <div>
-            <h4 className="font-serif font-semibold text-lg text-secondary mb-6">
+            <h2 className="font-serif font-semibold text-lg text-secondary mb-6">
               Contact
-            </h4>
+            </h2>
             <div className="space-y-4 text-sm text-white/60">
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-secondary" />
@@ -103,16 +103,8 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40" style={{ maxWidth: "80rem" }}>
-          <p>&copy; {new Date().getFullYear()} RV Events &amp; Entertainment Pvt. Ltd. All rights reserved. <a href="https://aewaz.com/" target="_blank" rel="noopener noreferrer" className="no-underline outline-none text-[#007bff] bg-transparent hover:text-blue-400 transition-colors">Built With Care By Aewaz Technologies</a></p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-white transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-white transition-colors">
-              Terms of Service
-            </a>
-          </div>
+        <div className="mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60" style={{ maxWidth: "80rem" }}>
+          <p>&copy; {new Date().getFullYear()} RV Events &amp; Entertainment Pvt. Ltd. All rights reserved. <a href="https://aewaz.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-blue-400 hover:text-blue-300 transition-colors">Built With Care By Aewaz Technologies</a></p>
         </div>
       </div>
     </footer>
