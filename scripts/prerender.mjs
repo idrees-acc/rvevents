@@ -1,10 +1,10 @@
 // Post-build: write dist/<route>.html per route with route-specific <head> and
 // crawler-readable content, so GitHub Pages serves 200 (not the 404.html fallback)
-// and non-JS crawlers (GPTBot, ClaudeBot, PerplexityBot) see real text.
+// and non-JS crawlers (GPTBot, ClaudeBot, PerplexityBot) see the real page, rendered by src/entry-server.tsx.
 // Run with `node --experimental-strip-types` so it can read src/lib/data.ts directly.
-// ponytail: hand-written static summaries per route, not full SSR; switch to SSG if pages grow.
 import { readFileSync, writeFileSync } from "node:fs";
-import { CLIENTS, STATS, EXPERTISE_ITEMS, SERVICES_LIST, PROJECTS, WHY_CHOOSE, NAV_LINKS, C27_TICKETS, C27_WHATSAPP, C27_WHATSAPP_NUMBER } from "../src/lib/data.ts";
+import { SERVICES_LIST, C27_TICKETS } from "../src/lib/data.ts";
+import { render } from "../dist-ssr/entry-server.js";
 
 const seo = JSON.parse(readFileSync("src/lib/seo.json", "utf8"));
 const shell = readFileSync("dist/index.html", "utf8");
@@ -36,25 +36,6 @@ const ORG = {
   },
   openingHours: "Mo-Sa 10:00-19:00",
   knowsAbout: SERVICES_LIST.map((x) => x.title),
-};
-
-// Crawler-readable text per route (React replaces it on load). Facts come from data.ts.
-const li = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-const nav = `<nav>${NAV_LINKS.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join(" | ")}</nav>`;
-const BODIES = {
-  "/": `<h1>RV Events &amp; Entertainment: event management in India</h1><p>${esc(ENTITY)}</p>
-${li(STATS.map((x) => esc(`${x.value} ${x.label}`)))}
-<h2>Our expertise</h2>${li(EXPERTISE_ITEMS.map((x) => esc(x.title)))}
-<h2>Clients and partners</h2><p>${esc(CLIENTS.map((c) => c.name).join(", "))}.</p>
-<h2>Upcoming event</h2><p><a href="/channel-27">Channel 27</a>: New Year's Eve party, 31 December 2026, Radisson Hotel, Mumbai Andheri MIDC.</p>`,
-  "/about": `<h1>About RV Events &amp; Entertainment</h1><p>${esc(ENTITY)}</p>
-<h2>Why choose us</h2>${li(WHY_CHOOSE.map((x) => `<strong>${esc(x.title)}</strong>: ${esc(x.desc)}`))}`,
-  "/services": `<h1>Event management services</h1><p>${esc(ENTITY)}</p>
-${li(SERVICES_LIST.map((x) => `<strong>${esc(x.title)}</strong>: ${esc(x.desc)}`))}`,
-  "/projects": `<h1>Our projects</h1>
-${li(PROJECTS.map((x) => esc(`${x.title} (${x.category}, ${x.location}, ${x.year})`)))}`,
-  "/contact": `<h1>Contact RV Events &amp; Entertainment</h1>
-<address>RV Events &amp; Entertainment Pvt. Ltd., 502, Corporate Arena, Goregaon West, Mumbai 400 104, Maharashtra, India<br>Email: <a href="mailto:marketing@rvevents.org">marketing@rvevents.org</a><br>Working hours: Monday to Saturday, 10:00 AM to 7:00 PM</address>`,
 };
 
 // Each route's LCP image, preloaded from the head so the browser fetches it before the JS runs.
@@ -114,21 +95,6 @@ const schemaFor = (route) => {
   return ld({ "@context": "https://schema.org", "@graph": graph });
 };
 
-BODIES["/channel-27"] = `
-<h1>Channel 27: New Year's Eve 2026 party in Mumbai</h1>
-<p><strong>Channel 27 is a retro-futuristic disco New Year's Eve party on 31 December 2026, 8 PM to 2 AM, at Radisson Hotel, Mumbai Andheri MIDC, produced by RV Events &amp; Entertainment.</strong> About 800 guests, three music zones, two VIP areas and up to 100 content creators. Partner and sponsorship slots are limited and filling fast.</p>
-<ul><li>Date: Thursday, 31 December 2026</li><li>Time: 8 PM to 2 AM (IST), six hours</li><li>Venue: Radisson Hotel, Mumbai Andheri MIDC, Andheri East, Mumbai</li><li>Scale: 800 planned guests, 3 music experiences, up to 100 content creators, projected 10+ million views</li></ul>
-<h2>Tickets and contact</h2>
-<p>Book tickets on ${C27_TICKETS.map((t) => `<a href="${t.href}">${t.name}</a>`).join(" or ")}. Enquiries: <a href="mailto:marketing@rvevents.org">marketing@rvevents.org</a> or WhatsApp <a href="${esc(C27_WHATSAPP)}">${C27_WHATSAPP_NUMBER}</a>.</p>
-<h2>Theme: tune into a new frequency</h2>
-<p>An intergalactic collision of disco, sound and everything tomorrow. Chrome reflections, violet lights, vintage transmissions, disco nostalgia and a soundtrack built for tomorrow. One night, three floors, infinite frequencies.</p>
-<h2>Zones</h2>
-<ul><li><strong>The Pulse</strong>, Main Ballroom: 200 guests, exclusive live DJ, chrome DJ console and CD chandeliers</li><li><strong>The Echo</strong>, Gallery Cafe: 350 guests, violet ambience and disco-inspired dining</li><li><strong>The Flow</strong>, Poolside Deck: 70 guests, mirrored spheres and a disco android installation</li><li><strong>The Lounge</strong> (VIP orbit 1): 70 guests</li><li><strong>The Underground Signal</strong> (VIP orbit 2): up to 100 influencers and sponsors</li></ul>
-<h2>Sponsorship and partnerships (limited slots)</h2>
-<p>Headline partnerships: Title Sponsor, Co-Sponsor, two Associate Partners. Category partners: spirits, music, outdoor, lifestyle and fashion, print, banking, automobile, payments, digital and media, real estate, e-commerce and others. Slots are filling fast. Contact <a href="mailto:marketing@rvevents.org">marketing@rvevents.org</a>.</p>
-<h2>Frequently asked questions</h2>
-${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n")}`;
-
 for (const [route, m] of Object.entries(seo.routes)) {
   const url = seo.site + (route === "/" ? "/" : route);
   const head = `<title>${esc(m.title)}</title>
@@ -149,20 +115,17 @@ for (const [route, m] of Object.entries(seo.routes)) {
     ${LCP_IMAGE[route] ? `<link rel="preload" as="image" href="${LCP_IMAGE[route]}" fetchpriority="high" />` : ""}
     ${schemaFor(route)}`;
   let html = shell.replace(/<!-- seo:start -->[\s\S]*<!-- seo:end -->/, head);
-  // Crawler copy is visually hidden: still in the HTML for non-JS crawlers, but takes no space, so React
-  // replacing it causes no layout shift (it caused CLS 0.42 on mobile when it was visible).
-  const hidden = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
-  html = html.replace('<div id="root"></div>', `<div id="root"><div style="${hidden}">${nav}<main>${BODIES[route]}</main></div></div>`);
+  // Real page markup (dist-ssr), hydrated by main.tsx: content and the LCP image paint before the JS loads.
+  html = html.replace('<div id="root"></div>', `<div id="root">${render(route)}</div>`);
   if (!html.includes(m.title.replace(/&/g, "&amp;"))) throw new Error(`seo markers missing in dist/index.html (${route})`);
   writeFileSync(route === "/" ? "dist/index.html" : `dist${route}.html`, html);
 }
 
-const today = new Date().toISOString().slice(0, 10);
 writeFileSync(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(seo.routes).map((r) => `  <url><loc>${seo.site}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${Object.keys(seo.routes).map((r) => `  <url><loc>${seo.site}${r === "/" ? "/" : r}</loc></url>`).join("\n")}
 </urlset>
 `,
 );
