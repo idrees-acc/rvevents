@@ -170,7 +170,6 @@ export default function Channel27() {
               alt="Chrome disco android with a mirror-ball head"
               width={309}
               height={760}
-              fetchPriority="high"
               className="c27-float w-44 sm:w-56 lg:w-[19rem] drop-shadow-[0_30px_60px_rgb(10_10_40/0.7)]"
             />
             <Prop src="star.webp" alt="" className="absolute top-4 left-4 lg:left-0 w-16 md:w-24" slow />

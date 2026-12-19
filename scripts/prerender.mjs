@@ -57,6 +57,9 @@ ${li(PROJECTS.map((x) => esc(`${x.title} (${x.category}, ${x.location}, ${x.year
 <address>RV Events &amp; Entertainment Pvt. Ltd., 502, Corporate Arena, Goregaon West, Mumbai 400 104, Maharashtra, India<br>Email: <a href="mailto:marketing@rvevents.org">marketing@rvevents.org</a><br>Working hours: Monday to Saturday, 10:00 AM to 7:00 PM</address>`,
 };
 
+// Each route's LCP image, preloaded from the head so the browser fetches it before the JS runs.
+const LCP_IMAGE = { "/": "/hero-stage.webp", "/channel-27": "/channel27/logo.webp" };
+
 const faq = seo.channel27Faq;
 const EVENT = {
   "@type": "Event",
@@ -143,9 +146,13 @@ for (const [route, m] of Object.entries(seo.routes)) {
     <meta name="twitter:title" content="${esc(m.title)}" />
     <meta name="twitter:description" content="${esc(m.description)}" />
     <meta name="twitter:image" content="${seo.site}${m.image}" />
+    ${LCP_IMAGE[route] ? `<link rel="preload" as="image" href="${LCP_IMAGE[route]}" fetchpriority="high" />` : ""}
     ${schemaFor(route)}`;
   let html = shell.replace(/<!-- seo:start -->[\s\S]*<!-- seo:end -->/, head);
-  html = html.replace('<div id="root"></div>', `<div id="root">${nav}<main>${BODIES[route]}</main></div>`);
+  // Crawler copy is visually hidden: still in the HTML for non-JS crawlers, but takes no space, so React
+  // replacing it causes no layout shift (it caused CLS 0.42 on mobile when it was visible).
+  const hidden = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+  html = html.replace('<div id="root"></div>', `<div id="root"><div style="${hidden}">${nav}<main>${BODIES[route]}</main></div></div>`);
   if (!html.includes(m.title.replace(/&/g, "&amp;"))) throw new Error(`seo markers missing in dist/index.html (${route})`);
   writeFileSync(route === "/" ? "dist/index.html" : `dist${route}.html`, html);
 }
